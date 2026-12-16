@@ -51,7 +51,7 @@ A collection of PowerShell scripts for Active Directory administration, user lif
 - Scripts that change state (disable, unlock, reset, install updates) are meant to be tested in a lab first.
 
 ## Author
-**Ebrima Jallow** IT Support & Sysadmin | Worcester, MA
+**Ebrima Jallow** SOC Analyst | Security Monitoring & Incident Response | GIAC GCIH, GSEC, GFACT
 - [LinkedIn](https://linkedin.com/in/ebrima-jallow1)
 - [Active Directory Home Lab](https://github.com/ebrima-jallow/Active-directory-home-lab)
 - [Incident Response Labs](https://github.com/ebrima-jallow/incident-response-labs)
