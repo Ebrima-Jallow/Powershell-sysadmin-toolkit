@@ -9,6 +9,7 @@ A collection of PowerShell scripts for Active Directory administration, user lif
 | `active-directory/` | AD user lifecycle, auditing, and account management |
 | `system-admin/` | Disk space, service monitoring, and system health |
 | `helpdesk-tools/` | Day-to-day Tier 1 helpdesk automation |
+| `patch-management/` | Windows Update status, remote patching and WSUS compliance reporting |
 
 ## Scripts
 
@@ -33,7 +34,6 @@ A collection of PowerShell scripts for Active Directory administration, user lif
 | `Get-LoggedOnUser.ps1` | Finds who is logged into a remote machine |
 | `Clear-TempFiles.ps1` | Cleans temp files to free disk space and fix performance |
 
-
 ### Patch Management
 | Script | Description |
 |---|---|
@@ -46,7 +46,12 @@ A collection of PowerShell scripts for Active Directory administration, user lif
 - RSAT (Remote Server Administration Tools) for AD scripts
 - Run as Domain Admin or account with appropriate rights
 
+## Security notes
+- No credentials are stored in these scripts. `New-BulkADUsers.ps1` and `Reset-UserPassword.ps1` take passwords as a `SecureString` and prompt for them when not supplied.
+- Scripts that change state (disable, unlock, reset, install updates) are meant to be tested in a lab first.
+
 ## Author
 **Ebrima Jallow** IT Support & Sysadmin | Worcester, MA
 - [LinkedIn](https://linkedin.com/in/ebrima-jallow1)
-- [Active Directory Home Lab](https://github.com/pischek/active-directory-home-lab)
+- [Active Directory Home Lab](https://github.com/ebrima-jallow/Active-directory-home-lab)
+- [Incident Response Labs](https://github.com/ebrima-jallow/incident-response-labs)

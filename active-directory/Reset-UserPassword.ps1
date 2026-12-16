@@ -11,8 +11,9 @@
     The SamAccountName of the user whose password will be reset.
 
 .PARAMETER NewPassword
-    The temporary password to assign. User must change it at next logon.
-    Default is "TempPass@2025!"
+    The temporary password to assign, as a SecureString. User must change it at
+    next logon. If omitted, the script prompts for it so it never appears in
+    plain text, in the script or in your shell history.
 
 .PARAMETER LogPath
     Path to the audit log file. Default is C:\IT\Logs\PasswordResets.log
@@ -21,7 +22,8 @@
     .\Reset-UserPassword.ps1 -Username jsmith
 
 .EXAMPLE
-    .\Reset-UserPassword.ps1 -Username jsmith -NewPassword "Welcome@99!"
+    $pw = Read-Host "Temporary password" -AsSecureString
+    .\Reset-UserPassword.ps1 -Username jsmith -NewPassword $pw
 
 .NOTES
     Author: Ebrima Jallow
@@ -34,7 +36,7 @@ param (
     [string]$Username,
 
     [Parameter(Mandatory = $false)]
-    [string]$NewPassword = "TempPass@2025!",
+    [SecureString]$NewPassword,
 
     [Parameter(Mandatory = $false)]
     [string]$LogPath = "C:\IT\Logs\PasswordResets.log"
@@ -42,7 +44,10 @@ param (
 
 # --- Setup ---
 $timestamp  = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-$securePass = ConvertTo-SecureString $NewPassword -AsPlainText -Force
+if (-not $NewPassword) {
+    $NewPassword = Read-Host "Temporary password for $Username" -AsSecureString
+}
+$securePass = $NewPassword
 
 # --- Verify User Exists ---
 Write-Host "`n[INFO] Looking up user: $Username" -ForegroundColor Cyan

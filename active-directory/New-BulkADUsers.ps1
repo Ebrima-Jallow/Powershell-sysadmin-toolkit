@@ -11,11 +11,13 @@
     Full path to the CSV file containing user data.
 
 .PARAMETER DefaultPassword
-    The initial password assigned to all new accounts. Users are forced to
-    change it on first login.
+    The initial password assigned to all new accounts, as a SecureString. Users
+    are forced to change it on first login. If omitted, the script prompts for
+    it so it never appears in plain text, in the script or in your shell history.
 
 .EXAMPLE
-    .\New-BulkADUsers.ps1 -CSVPath "C:\IT\new-users.csv" -DefaultPassword "Welcome@2025!"
+    .\New-BulkADUsers.ps1 -CSVPath "C:\IT\new-users.csv"
+    (prompts for the initial password)
 
 .NOTES
     Author: Ebrima Jallow
@@ -28,8 +30,12 @@ param (
     [string]$CSVPath,
 
     [Parameter(Mandatory = $false)]
-    [string]$DefaultPassword = "Welcome@2025!"
+    [SecureString]$DefaultPassword
 )
+
+if (-not $DefaultPassword) {
+    $DefaultPassword = Read-Host "Initial password for new accounts" -AsSecureString
+}
 
 # --- Import & Validate CSV ---
 if (-not (Test-Path $CSVPath)) {
@@ -46,7 +52,7 @@ foreach ($user in $users) {
     $fullName    = "$($user.FirstName) $($user.LastName)"
     $username    = ($user.FirstName[0] + $user.LastName).ToLower()  # e.g. jsmith
     $ouPath      = "OU=$($user.OU),OU=_Users,DC=corp,DC=jallow,DC=local"
-    $securePass  = ConvertTo-SecureString $DefaultPassword -AsPlainText -Force
+    $securePass  = $DefaultPassword
 
     # Check if user already exists
     if (Get-ADUser -Filter {SamAccountName -eq $username} -ErrorAction SilentlyContinue) {
