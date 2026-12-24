@@ -55,3 +55,4 @@ A collection of PowerShell scripts for Active Directory administration, user lif
 - [LinkedIn](https://linkedin.com/in/ebrima-jallow1)
 - [Active Directory Home Lab](https://github.com/ebrima-jallow/Active-directory-home-lab)
 - [Incident Response Labs](https://github.com/ebrima-jallow/incident-response-labs)
+- [Malware Analysis Lab](https://github.com/ebrima-jallow/malware-analysis-lab)
